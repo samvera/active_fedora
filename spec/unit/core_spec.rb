@@ -66,6 +66,24 @@ describe ActiveFedora::Base do
     end
   end
 
+  describe "#eql? and #hash" do
+    let(:loaded) { Library.find(library.id) }
+
+    it "agree with #== for saved records" do
+      expect(loaded).to eq library
+      expect(loaded).to eql library
+      expect(loaded.hash).to eq library.hash
+      expect([loaded] - [library]).to be_empty
+    end
+
+    it "keep unsaved records distinct" do
+      first = Library.new
+      second = Library.new
+      expect(first).not_to eql second
+      expect([first] - [second]).to eq [first]
+    end
+  end
+
   describe "#freeze" do
     before { book.freeze }
 
