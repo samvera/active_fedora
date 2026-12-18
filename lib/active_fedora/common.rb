@@ -45,6 +45,12 @@ module ActiveFedora
           !id.nil? &&
           other.id == id)
     end
+    alias eql? ==
+
+    # Records that are == share a hash, so Array#-, Array#uniq and Hash keys treat them as the same record.
+    def hash
+      id.nil? ? super : self.class.hash ^ id.hash
+    end
 
     # Allows sort on objects
     def <=>(other)
